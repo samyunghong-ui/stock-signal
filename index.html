@@ -135,6 +135,7 @@ label{font-size:13px;color:var(--sub);display:grid;gap:4px}
 <label class="full">근거 신호 / 실수 태그<div class="chips" id="ftags"></div></label>
 <label class="full">메모 (왜 샀나/팔았나, 계획 손절가)<textarea id="fm" rows="2"></textarea></label>
 <div class="full" style="display:flex;gap:10px;align-items:center"><button class="go" id="fsave">기록 저장</button><button type="button" class="ghost" id="fcancel" hidden>수정 취소</button><span class="msg" id="fmsg"></span></div>
+<div class="full" id="fbak" hidden style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="ghost" id="fexp">백업 복사</button><button type="button" class="ghost" id="fimp">백업 불러오기</button><span class="note" style="margin:0">이 화면의 기록은 이 휴대폰 브라우저에만 저장돼요. 가끔 백업 복사해서 채팅으로 보내주세요.</span></div>
 </form><datalist id="dl"></datalist>
 <h2 style="font-size:18px;margin-top:26px">태그별 성과</h2><div id="tagstat"></div>
 <h2 style="font-size:18px;margin-top:26px">전체 기록</h2><div id="trades"></div></section>
@@ -277,7 +278,15 @@ function renderLog(){
 }
 let db=null;const col=()=>db.collection('trades');
 const fmsg=t=>$('#fmsg').textContent=t;
-(async()=>{try{if(!window.claude?.use){fmsg('저장 기능을 쓸 수 없는 화면이에요.');return}db=await claude.use('db');if(!db){fmsg('저장 기능을 쓸 수 없어요 (로그인 확인).');return}
+const LK='stock-journal-trades';
+const localDB=()=>{const subs=[];const load=()=>{try{return JSON.parse(localStorage.getItem(LK)||'{}')}catch(_){return {}}};
+  const emit=()=>{const o=load(),snap={metadata:{fromCache:false},docs:Object.entries(o).map(([id,d])=>({id,data:()=>d}))};subs.forEach(f=>f(snap))};
+  const save=o=>{localStorage.setItem(LK,JSON.stringify(o));emit()};
+  return {local:true,load,save,collection:()=>({onSnapshot:f=>{subs.push(f);emit();return()=>{}},
+    add:async r=>{const o=load();o['t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)]=r;save(o)},
+    doc:id=>({set:async r=>{const o=load();o[id]=r;save(o)},delete:async()=>{const o=load();delete o[id];save(o)}})})}};
+(async()=>{try{if(!window.claude?.use){try{localStorage.setItem(LK+'-t','1');localStorage.removeItem(LK+'-t')}catch(_){fmsg('이 브라우저는 저장을 막고 있어요 (비공개 모드 확인).');return}
+    db=localDB();$('#fbak').hidden=false;col().onSnapshot(snap=>{trades=snap.docs.map(d=>({id:d.id,...d.data()}));if(D)renderLog()});return}db=await claude.use('db');if(!db){fmsg('저장 기능을 쓸 수 없어요 (로그인 확인).');return}
   const tm=setTimeout(()=>fmsg('기록을 불러오는 중… 연결이 느려요.'),10000);
   col().onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);if($('#fmsg').textContent.startsWith('기록을'))fmsg('')}trades=snap.docs.map(d=>({id:d.id,...d.data()}));if(D)renderLog()},e=>{clearTimeout(tm);fmsg('기록을 불러오지 못했어요 ('+e.code+')')});
 }catch(e){fmsg('저장 기능 오류')}})();
@@ -288,6 +297,8 @@ $('#f').addEventListener('submit',async e=>{e.preventDefault();if(!db){fmsg('저
   if(!rec.stock||!(rec.price>0)||!(rec.qty>0)){fmsg('종목, 가격, 수량을 확인하세요.');return}
   $('#fsave').disabled=true;try{editId?await col().doc(editId).set(rec):await col().add(rec);fmsg('저장했어요.');resetForm()}catch(err){fmsg(err?.code==='invalid_argument'?'저장 권한이 없어요.':'저장 실패, 다시 시도하세요.')}$('#fsave').disabled=false});
 $('#fcancel').addEventListener('click',()=>{resetForm();fmsg('')});
+$('#fexp').addEventListener('click',async()=>{if(!db?.local)return;const s=JSON.stringify(db.load());try{await navigator.clipboard.writeText(s);fmsg('백업을 복사했어요. 채팅에 붙여넣어 보내주세요.')}catch(_){prompt('아래 내용을 전체 선택해서 복사하세요',s)}});
+$('#fimp').addEventListener('click',()=>{if(!db?.local)return;const s=prompt('백업 내용을 붙여넣으세요 (지금 기록에 합쳐져요)');if(!s)return;try{const o=JSON.parse(s);if(typeof o!=='object'||Array.isArray(o))throw 0;db.save({...db.load(),...o});fmsg('불러왔어요.')}catch(_){fmsg('백업 형식이 맞지 않아요.')}});
 let pendingDel=null;
 $('#trades').addEventListener('click',e=>{const d=e.target.dataset;if(d.del){pendingDel=d.del;const t=trades.find(x=>x.id===d.del);$('#dlgT').textContent=`${t.date} ${t.stock} ${t.side==='buy'?'매수':'매도'} 기록을 삭제할까요?`;$('#dlg').hidden=false}
   if(d.ed){const t=trades.find(x=>x.id===d.ed);if(!t)return;editId=t.id;side=t.side;document.querySelectorAll('[data-side]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.side===side));fd.value=t.date;$('#fs').value=t.stock;$('#fp').value=t.price;$('#fq').value=t.qty;$('#fm').value=t.memo||'';tags=new Set(t.tags||[]);renderTags();$('#fcancel').hidden=false;$('#fsave').textContent='수정 저장';$('#f').scrollIntoView({behavior:'smooth'})}});
