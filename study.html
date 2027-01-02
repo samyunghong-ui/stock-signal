@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>내 주식 공부창</title>
-<meta name="claude:search" content="한미반도체가 주도한 2022~2024년 국내 주도주 13개를 시장 지수와 함께 하루씩 넘기며 주 단위로 매매하는 모의 계좌(예약 매수, 거래량 돌파 매수, 분할 매도), 확대·이동되는 일봉·주봉 차트와 공부 노트. 베이스·거래량·되돌림을 숫자로 보는 답지, 종목별 분석 노트, 개념 정리와 질문 칸이 있다. 짙은 초록 머리띠의 한국어 페이지로, 주식 복기장, 차트 리플레이, 스터디 노트라고도 부를 수 있다.">
+<meta name="claude:search" content="한미반도체가 주도한 2022~2024년 국내 주도주 13개를 시장 지수와 함께 하루씩 넘기며 주 단위로 매매하는 모의 계좌(예약 매수, 거래량 돌파 매수, 분할 매도), 확대·이동되는 일봉·주봉 차트와 공부 노트. 베이스·거래량·되돌림을 숫자로 보는 답지, 종목별 분석 노트, 개념 정리와 질문 칸, 날짜별 공부 체크리스트 달력이 있다. 짙은 초록 머리띠의 한국어 페이지로, 주식 복기장, 차트 리플레이, 스터디 노트라고도 부를 수 있다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#10201c,#e7efe9);--sub:light-dark(#5b6b66,#9fb1aa);--line:light-dark(#dde5e1,#22332e);--card:light-dark(#f5f8f6,#13211d);--g:#00463c;--lime:#e6f5c8;--up:light-dark(#d62f2f,#ff6b6b);--dn:light-dark(#1d5fd1,#6aa2ff);--warn:light-dark(#b8402c,#ff8a78);--buy:light-dark(#0a7a5c,#7fd8b4);--soft:light-dark(#dff2e8,#173b30);--m20:light-dark(#d98a00,#f0b54a);--m50:light-dark(#0a7a5c,#7fd8b4);--m200:light-dark(#8a5bb5,#c39ae6)}
@@ -33,6 +33,8 @@ h2{font-size:22px;margin:0 0 4px;line-height:1.3}h3{font-size:17px;margin:0 0 6p
 #chart,#full,#ichart,#ifull{cursor:crosshair;user-select:none;-webkit-user-select:none}.ctool{gap:6px;margin:0 0 6px}.ctool .b{min-height:40px;padding:6px 12px}.cinfo{font-size:13px;color:var(--sub);min-height:1.6em;margin:0 0 4px;font-variant-numeric:tabular-nums}.cinfo b{color:var(--ink)}
 .cbox.big{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.cbox.big>*{flex:none}.cbox.big #chart,.cbox.big #full{flex:3 1 0;height:0;min-height:0;touch-action:none}.cbox.big #ichart{flex:1 1 0;height:0;min-height:0;touch-action:none}.cbox.big .key,.cbox.big #ichart-i{display:none}.cbox.big .bar{margin:0 0 4px}.cbox.big #ipick{display:none}.cbox:not(.big) .onbig{display:none}.ctool .full1{margin-left:auto}body.lock{overflow:hidden}
 @media(max-height:520px){.cbox.big .ibar,.cbox.big #ichart{display:none}.cbox.big .bar{display:none}.cbox.big .ctool{margin:0 0 2px}}
+.ck{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.ck>button:first-child{flex:1;display:flex;gap:12px;align-items:center;font:inherit;font-size:18px;font-weight:600;text-align:left;color:var(--ink);background:none;border:0;min-height:48px;padding:0;cursor:pointer}.ck i{flex:none;width:30px;height:30px;border:2px solid var(--sub);border-radius:9px;display:grid;place-items:center;font-style:normal;font-size:18px;color:transparent}.ck [aria-checked=true] i{background:var(--g);border-color:var(--g);color:#fff}.ck [aria-checked=true] span{color:var(--sub)}.ck>.b{text-decoration:none;flex:none;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal>span{font-size:13px;color:var(--sub);text-align:center}.cal button{font:inherit;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:10px;min-height:56px;padding:4px 0;cursor:pointer;display:grid;gap:3px;justify-items:center;align-content:center}.cal button:disabled{opacity:.4;cursor:default}.cal button.all{background:var(--soft);font-weight:700}.cal button[aria-pressed=true]{border-color:var(--buy)}.cal .dots{display:flex;gap:3px}.cal .dots u{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--sub);text-decoration:none}.cal .dots u.y{background:var(--buy);border-color:var(--buy)}
 .acct{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px 14px;margin:0 0 12px;font-variant-numeric:tabular-nums}.acct div{font-size:13px;color:var(--sub)}.acct b{display:block;font-size:17px;color:var(--ink);white-space:nowrap}.acct b.up{color:var(--up)}.acct b.dn{color:var(--dn)}
 .of{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.of .full{grid-column:1/-1}.of .b{background:var(--bg)}.of .b[aria-pressed=true],.of .go{background:var(--g)}.chipr{display:flex;flex-wrap:wrap;gap:6px}.chipr .b{font-size:14px;padding:6px 11px;min-height:40px}#oprev{font-size:14px;margin:0;color:var(--ink)}.ord{list-style:none;margin:12px 0 0;padding:0;font-size:14px}.ord .b{flex:none}.ord li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding:6px 0}#today{font-size:15px;font-weight:700;margin:0 0 10px}#today:empty{display:none}
 #ctl{position:sticky;bottom:0;background:var(--bg);padding:8px 0;z-index:2}
@@ -55,7 +57,7 @@ details>summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}
 @media(max-width:600px){#chart{height:clamp(230px,36vh,340px)}#ichart{height:clamp(140px,20vh,200px)}#ctl{flex-wrap:nowrap;gap:6px}#ctl .b,#ctl select{padding:8px 10px;white-space:nowrap;flex:1 0 auto}#sim .key{margin:4px 0 6px}}
 </style></head><body>
 <header class="band"><div class="wrap"><div class="head"><h1>내 주식 공부창</h1><a href="./">스크리닝·매매일지 열기</a></div>
-<nav role="tablist" id="tabs"><button role="tab" data-t="best" aria-selected="true">최고의 주식</button><button role="tab" data-t="concept" aria-selected="false">개념</button><button role="tab" data-t="question" aria-selected="false">질문</button></nav></div></header>
+<nav role="tablist" id="tabs"><button role="tab" data-t="best" aria-selected="true">최고의 주식</button><button role="tab" data-t="concept" aria-selected="false">개념</button><button role="tab" data-t="question" aria-selected="false">질문</button><button role="tab" data-t="check" aria-selected="false">체크리스트</button></nav></div></header>
 <main class="band"><div class="wrap">
 <p class="msg" id="dbmsg" role="status"></p>
 <details id="bak" hidden><summary>이 브라우저에만 저장돼요 · 백업</summary><p class="note">방문 기록과 사이트 데이터를 지우면 노트도 사라져요. 가끔 백업을 복사해서 메모장에 보관하세요. 다른 기기로 옮길 때도 써요.</p><div class="row"><button class="b go" id="bexp">백업 복사</button></div><label style="margin-top:10px">백업 불러오기<textarea id="bin" rows="3" placeholder="복사해둔 백업을 붙여넣으세요"></textarea></label><div class="row" style="margin-top:8px"><button class="b" id="bimp">불러오기</button></div></details>
@@ -99,6 +101,10 @@ details>summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}
 <details style="margin-top:30px" id="cmp"><summary>주도주끼리 숫자 비교하기 (답이 보여요)</summary><div id="cmpBody"></div></details>
 <details><summary>다른 종목 추가하기</summary><p class="note">새로 추가한 종목은 분석 노트만 쓸 수 있어요. 차트 시뮬레이션도 필요하면 채팅으로 종목명과 기간을 알려주세요.</p><div class="row"><input id="newname" placeholder="종목명" style="flex:1 1 180px;width:auto" aria-label="추가할 종목명"><button class="b go" id="newadd">추가</button></div></details>
 </section>
+
+<section id="check" hidden><h2 id="kh"></h2><p class="note" id="ks"></p><div id="klist"></div>
+<div class="row" style="margin:26px 0 10px;justify-content:space-between"><h2 id="km" style="margin:0"></h2><div class="row"><button class="b" id="kp" aria-label="지난달">‹</button><button class="b" id="kt">오늘</button><button class="b" id="kn" aria-label="다음 달">›</button></div></div>
+<div class="cal" id="kcal"></div><p class="key" id="kkey" style="margin-top:10px"></p><p class="note" id="ksum"></p></section>
 
 <section id="concept" hidden><h2>개념</h2><p class="note">제목과 한 줄 요약만 훑고, 헷갈리는 것만 눌러서 자세히 읽으세요.</p>
 <div class="row"><input id="cq" type="search" placeholder="개념 검색" aria-label="개념 검색" style="flex:1 1 200px;width:auto"><select id="csort" aria-label="정렬" style="width:auto"><option value="old">읽은 지 오래된 순</option><option value="new">최근 작성 순</option><option value="abc">가나다 순</option></select><button class="b go" id="cnew">새 개념</button></div>
@@ -174,7 +180,7 @@ const CASES=JSON.parse($('#data').textContent),byCode=c=>CASES.find(k=>k.code===
 const IDX=JSON.parse($('#idx').textContent);for(const m in IDX){const x=IDX[m];x.m=x.c;x.at=new Map(x.d.map((d,i)=>[d,i]))}
 const FIELDS=[['market','시장 상황','지수는 상승 추세였나? 조정 뒤 회복 중이었나? 주도 섹터는?'],['base','베이스를 다질 때의 행동','조정 폭, 거래량이 마른 구간, 기관 수요 흔적, 탄탄하다는 증거'],['why','왜 올랐나','실적, 테마, 신제품, 수급. 당시 뉴스와 공시로 확인한 것'],['buy','내가 샀을 곳, 털렸을 곳, 최적 지점','어디서 털렸고, 다시 살 기회는 어디였나'],['after','오르는 동안의 정상적인 행동','버텨야 했던 흔들림과 진짜 위험 신호의 차이'],['top','고점 신호','급등, 거래량 폭발, 이평선 이탈 중 무엇이 먼저 왔나'],['apply','내 매매에 적용할 것','다음 매수 전에 확인할 기준 한두 가지']];
 let tab='best',view='sim',cur=CASES[0].code,S=null,drafts={},editC=null,fromQ=null,qf='open',ctag='',ansDraft={};
-const store={cases:[],sims:[],concepts:[],questions:[]},ready={};let db=null;
+const store={cases:[],sims:[],concepts:[],questions:[],checks:[]},ready={};let db=null;
 const note=(m,ok)=>{const e=$('#dbmsg');e.textContent=m;e.className='msg'+(ok?' ok':'');if(ok)setTimeout(()=>{if(e.textContent===m)e.textContent=''},2500)};
 const write=async f=>{if(!db){note('저장 기능에 연결되지 않았어요. 로그인한 상태로 다시 열어주세요.');return false}try{await f();return true}catch(e){note('저장하지 못했어요 ('+(e.code||e.message)+'). 적은 내용은 그대로 있으니 다시 눌러주세요.');return false}};
 
@@ -350,11 +356,30 @@ $('#qform').onsubmit=async e=>{e.preventDefault();const t=$('#qt').value.trim();
 $('#qlist').onclick=async e=>{const d=e.target.dataset,find=i=>store.questions.find(q=>q.id===i),up=(i,v)=>write(()=>db.doc('questions/'+i).set(v,{merge:true})),flush=async(i,v)=>{const a=ansDraft[i];const ok=await up(i,{...v,...(a!=null?{answer:a}:{})});if(ok&&ansDraft[i]===a)delete ansDraft[i];keep();return ok};
   if(d.sv&&await flush(d.sv,{}))note('답을 저장했어요.',1);if(d.dn)await flush(d.dn,{done:!find(d.dn).done});if(d.mv){const q=find(d.mv),a=ansDraft[q.id]??q.answer;if(ansDraft[q.id]!=null&&!await flush(q.id,{}))return;tab='concept';render();openC({title:q.text,body:a},q.id);$('#cftitle').textContent='질문을 개념으로 옮기기'}if(d.qd)arm(e.target,()=>write(()=>db.doc('questions/'+d.qd).delete()))};
 
+/* 체크리스트: checks/날짜 = {lead,best,log}. 날짜는 쓰는 기기의 날짜 */
+const SCR=document.querySelector('.head a').getAttribute('href'),KL=[['lead','주도주 검색',SCR+'#lead','스크리닝 열기'],['best','최고의 종목 분석','','분석하러 가기'],['log','매매일지 작성',SCR+'#log','일지 열기']];
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,now0=()=>iso(new Date()),dd0=s=>new Date(s+'T12:00:00'),WD='일월화수목금토';let kd=null,kmon=null;
+const chk=d=>store.checks.find(x=>x.id===d)||{},cnt3=d=>KL.filter(([k])=>chk(d)[k]).length;
+const drawK=()=>{const t=now0(),d=kd&&kd<=t?kd:t,D=dd0(d),mo=kmon||t.slice(0,7),[y,m]=mo.split('-').map(Number),n=cnt3(d),c=chk(d);
+  $('#kh').textContent=`${d===t?'오늘, ':''}${D.getMonth()+1}월 ${D.getDate()}일 (${WD[D.getDay()]})`;
+  let st=0,x=dd0(t);if(cnt3(t)<3)x.setDate(x.getDate()-1);for(let j=0;j<3000;j++){const a=cnt3(iso(x))===3,w=x.getDay()%6===0;if(a)st++;else if(!w)break;x.setDate(x.getDate()-1)}
+  $('#ks').textContent=(!ready.checks?'불러오는 중이에요.':n===3?'세 가지를 모두 했어요.':`${3-n}가지 남았어요.`)+(st?` ${st}일 연속으로 다 했어요. 주말은 쉬어도 끊기지 않아요.`:'');
+  $('#klist').innerHTML=KL.map(([k,l,h,b],i)=>`<div class="ck"><button role="checkbox" aria-checked="${!!c[k]}" data-k="${k}"><i aria-hidden="true">✓</i><span>${i+1}. ${l}</span></button>${h?`<a class="b" href="${E(h)}" target="_blank" rel="noopener">${b}</a>`:`<button class="b" data-gob="1">${b}</button>`}</div>`).join('');
+  $('#km').textContent=`${y}년 ${m}월`;$('#kn').disabled=mo>=t.slice(0,7);const last=new Date(y,m,0).getDate(),off=new Date(y,m-1,1).getDay();
+  let o=[...WD].map(w=>`<span>${w}</span>`).join('')+'<span></span>'.repeat(off);const sum=[0,0,0];let full=0;
+  for(let j=1;j<=last;j++){const q=`${mo}-${String(j).padStart(2,'0')}`,v=chk(q),z=cnt3(q);KL.forEach(([k],i)=>{if(v[k])sum[i]++});if(z===3)full++;o+=`<button data-d="${q}" ${q>t?'disabled':''} class="${z===3?'all':''}" aria-pressed="${q===d}" aria-label="${m}월 ${j}일, ${KL.map(([k,l])=>l+(v[k]?' 함':' 안 함')).join(', ')}">${j}<span class="dots">${q>t?'':KL.map(([k])=>`<u class="${v[k]?'y':''}"></u>`).join('')}</span></button>`}
+  $('#kcal').innerHTML=o;$('#kkey').innerHTML='<span>점은 왼쪽부터 주도주, 종목 분석, 매매일지예요. 채워진 점이 한 것이에요.</span><span>날짜를 누르면 그날 체크를 고칠 수 있어요.</span>';
+  $('#ksum').innerHTML=`이번 달 ${KL.map(([,l],i)=>`${l} <b>${sum[i]}일</b>`).join(', ')}. 셋 다 한 날은 <b>${full}일</b>이에요.`.replace('이번 달',mo===t.slice(0,7)?'이번 달':`${m}월`)};
+$('#klist').onclick=async e=>{if(e.target.dataset.gob){history.replaceState(null,'','#best');go('best');keep();return}const b=e.target.closest('[data-k]');if(!b||b.disabled)return;const t=now0(),d=kd&&kd<=t?kd:t,k=b.dataset.k,v=!chk(d)[k];b.disabled=true;b.setAttribute('aria-checked',v);if(!await write(()=>db.doc('checks/'+d).set({[k]:v,at:new Date().toISOString()},{merge:true})))drawK();else{b.disabled=false;$(`#klist [data-k="${k}"]`)?.focus({preventScroll:true})}};
+$('#kcal').onclick=e=>{const d=e.target.closest('[data-d]')?.dataset.d;if(d){kd=d===now0()?null:d;drawK();$('#kh').scrollIntoView({block:'nearest'})}};
+const kmove=n=>{const [y,m]=(kmon||now0().slice(0,7)).split('-').map(Number);kmon=iso(new Date(y,m-1+n,1,12)).slice(0,7);if(kmon===now0().slice(0,7))kmon=null;drawK()};$('#kp').onclick=()=>kmove(-1);$('#kn').onclick=()=>kmove(1);$('#kt').onclick=()=>{kd=kmon=null;drawK()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='check')drawK()});
+
 /* 화면과 상태 */
-const render=()=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));for(const t of ['best','concept','question'])$('#'+t).hidden=t!==tab;
+const render=()=>{document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));for(const t of ['best','concept','question','check'])$('#'+t).hidden=t!==tab;
   if(tab==='best'){drawPicks();document.querySelectorAll('#seg button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.v===view);b.hidden=shown()&&b.dataset.v!=='sim'||!byCode(cur)&&b.dataset.v!=='memo'});for(const v of ['sim','ans','memo'])$('#'+v).hidden=v!==view;$('#cmp').hidden=shown();if(view!=='ans')$('#ans').innerHTML='';if(view==='sim'){drawSim();drawPast()}else $('#result').innerHTML='';if(view==='ans')drawAns();if(view==='memo')fillMemo()}
-  if(tab==='concept')drawConcepts();if(tab==='question')drawQ()};
-const go=t=>{if(['best','concept','question'].includes(t)){tab=t;render()}};
+  if(tab==='concept')drawConcepts();if(tab==='question')drawQ();if(tab==='check')drawK()};
+const go=t=>{if(['best','concept','question','check'].includes(t)){tab=t;render()}};
 $('#tabs').onclick=e=>{const t=e.target.dataset.t;if(t){history.replaceState(null,'','#'+t);go(t);keep()}};addEventListener('hashchange',()=>go(location.hash.slice(1)));
 const V=['ct','cs','cb','cg','qt','why','stop','newname','op','ox','olim','oq','nstop','cash0'];
 const state=()=>({tab,view,cur,S,tf,side,ok:okind(),drafts,ansDraft,editC,fromQ,cf:!$('#cform').hidden,v:Object.fromEntries(V.map(i=>[i,$('#'+i).value]))});
@@ -362,17 +387,17 @@ const LS='study-window';const keep=()=>{try{localStorage.setItem(LS,JSON.stringi
 const start=d=>{if(!d||!d.S)try{d=JSON.parse(localStorage.getItem(LS)||'{}')}catch(_){d={}}
   const sk=d.S&&byCode(d.S.code);S=sk&&d.S.st===sk.d[sk.start]?(d.S.v===2?d.S:simOld(d.S,sk)):fresh(cur);tab=d.tab||tab;view=d.view||view;cur=d.cur&&(byCode(d.cur)||/^x/.test(d.cur))?d.cur:cur;if(byCode(cur)&&S.code!==cur)S=fresh(cur);drafts=d.drafts||{};ansDraft=d.ansDraft||{};
   if(d.v)for(const i of V)if(d.v[i]!=null)$('#'+i).value=d.v[i];if(d.cf){$('#cform').hidden=false;editC=d.editC;fromQ=d.fromQ;if(editC)$('#cftitle').textContent='개념 수정'}
-  const h=location.hash.slice(1);if(['best','concept','question'].includes(h))tab=h;tf=d.tf==='W'?'W':'D';side=d.side==='s'?'s':'b';$('#okind').innerHTML=KIND[side].map(([v])=>`<option>${v}</option>`).join('');if(KIND[side].some(x=>x[0]===d.ok))$('#okind').value=d.ok;render();connect()};
+  const h=location.hash.slice(1);if(['best','concept','question','check'].includes(h))tab=h;tf=d.tf==='W'?'W':'D';side=d.side==='s'?'s':'b';$('#okind').innerHTML=KIND[side].map(([v])=>`<option>${v}</option>`).join('');if(KIND[side].some(x=>x[0]===d.ok))$('#okind').value=d.ok;render();connect()};
 /* 인터넷 창(claude.ai 밖)에서는 이 브라우저에 저장 */
 const LN='study-notes',localDB=()=>{const subs=[],load=()=>JSON.parse(localStorage.getItem(LN)||'{}'),emit=()=>{const o=load();for(const [c,f] of subs)f({metadata:{fromCache:false},docs:Object.entries(o).filter(([p])=>p.startsWith(c+'/')).map(([p,v])=>({id:p.slice(c.length+1),data:()=>v}))})},save=o=>{localStorage.setItem(LN,JSON.stringify(o));emit()};
   addEventListener('storage',e=>{if(e.key===LN)emit()});return{load,save,doc:p=>({set:async(v,m)=>{const o=load();o[p]=m?.merge?{...o[p],...v}:v;save(o)},delete:async()=>{const o=load();delete o[p];save(o)}}),collection:c=>({onSnapshot:f=>{subs.push([c,f]);emit()}})}};
 $('#bexp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(db.load()));note('백업을 복사했어요. 메모장에 붙여넣어 보관하세요.',1)}catch(_){$('#bin').value=JSON.stringify(db.load());$('#bin').select();note('자동 복사가 막혀서 아래 칸에 넣었어요. 직접 복사해주세요.')}};
-$('#bimp').onclick=()=>{try{const o=JSON.parse($('#bin').value);if(!o||typeof o!=='object'||Array.isArray(o)||!Object.entries(o).every(([k,v])=>/^(cases|sims|concepts|questions)\/[\w-]+$/.test(k)&&v&&typeof v==='object'))throw 0;db.save({...db.load(),...o});$('#bin').value='';note('백업을 불러왔어요.',1)}catch(_){note('백업 내용이 아니에요. 복사한 내용을 처음부터 끝까지 붙여넣어 주세요.')}};
+$('#bimp').onclick=()=>{try{const o=JSON.parse($('#bin').value);if(!o||typeof o!=='object'||Array.isArray(o)||!Object.entries(o).every(([k,v])=>/^(cases|sims|concepts|questions|checks)\/[\w-]+$/.test(k)&&v&&typeof v==='object'))throw 0;db.save({...db.load(),...o});$('#bin').value='';note('백업을 불러왔어요.',1)}catch(_){note('백업 내용이 아니에요. 복사한 내용을 처음부터 끝까지 붙여넣어 주세요.')}};
 const connect=async()=>{if(!window.claude?.use){try{db=localDB();db.save(db.load());$('#bak').hidden=false}catch(_){db=null}}else try{db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(r,60000))])||null}catch(_){db=null}
   const tm=setTimeout(()=>note('저장된 내용을 불러오는 데 시간이 걸리고 있어요.'),10000);
-  if(!db){clearTimeout(tm);note('저장 기능에 연결되지 않았어요. 시뮬레이션은 되지만 노트는 저장되지 않아요.');ready.concepts=ready.questions=true;render();return}
+  if(!db){clearTimeout(tm);note('저장 기능에 연결되지 않았어요. 시뮬레이션은 되지만 노트는 저장되지 않아요.');ready.concepts=ready.questions=ready.checks=true;render();return}
   for(const n of Object.keys(store))db.collection(n).onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(tm);ready[n]=true;if($('#dbmsg').textContent.startsWith('저장된 내용을'))note('')}store[n]=s.docs.map(d=>({...d.data(),id:d.id}));
-    if(tab==='best'&&(n==='cases'||n==='sims')){if(n==='cases'&&ready.cases&&!byCode(cur)&&!doc(cur)){cur=CASES[0].code;S=fresh(cur);view='sim';render();return}drawPicks();if(view==='memo')fillMemo();if(n==='sims')drawPast()}if(tab==='concept'&&n==='concepts')drawConcepts();if(tab==='question'&&(n==='questions'||n==='concepts'))drawQ()},e=>{clearTimeout(tm);note('불러오지 못했어요 ('+(e.code||e.message)+').')})};
+    if(tab==='best'&&(n==='cases'||n==='sims')){if(n==='cases'&&ready.cases&&!byCode(cur)&&!doc(cur)){cur=CASES[0].code;S=fresh(cur);view='sim';render();return}drawPicks();if(view==='memo')fillMemo();if(n==='sims')drawPast()}if(tab==='concept'&&n==='concepts')drawConcepts();if(tab==='question'&&(n==='questions'||n==='concepts'))drawQ();if(tab==='check'&&n==='checks')drawK()},e=>{clearTimeout(tm);note('불러오지 못했어요 ('+(e.code||e.message)+').')})};
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tab!=='best')return;const k=byCode(cur);if(!k)return;if(view==='sim'){const f=document.activeElement?.id==='fb';if(!f)drawSim()}else if(view==='ans')drawAns()},120)}).observe($('main'),{box:'border-box'});
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }</script></body></html>
